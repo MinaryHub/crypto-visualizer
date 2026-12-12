@@ -6,6 +6,9 @@
 <p align="center">
   <em>암호 알고리즘 시각화 연구실 — From Classical Ciphers to Modern Encryption</em>
 </p>
+<p align="center">
+  <a href="https://crypto-visualizer-lovat.vercel.app/"><strong>Live Demo — crypto-visualizer-lovat.vercel.app</strong></a>
+</p>
 
 An interactive, zero-dependency static web application that visualizes **7 landmark cryptographic algorithms** across history—from Julius Caesar's ancient substitution wheel to WWII Enigma rotors, Diffie-Hellman key exchange, RSA public-key math, and authentic FIPS 197 AES-128 with live Avalanche Effect analysis.
 
