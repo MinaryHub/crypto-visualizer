@@ -4,6 +4,8 @@
 // UNIFIED 17-ALGORITHM CONTROLLER + ENHANCED ORIGINAL 7 VISUALIZERS
 // ============================================================================
 
+const APP_VERSION = 'v2.1.0';
+
 const DH_PRESETS = [
   { p: 23, g: 5, textbook: true },
   { p: 47, g: 5 },
@@ -23,6 +25,7 @@ const state = {
   theme: params.get('theme') === 'light' ? 'light' : (params.get('theme') === 'dark' ? 'dark' : (savedTheme === 'light' ? 'light' : 'dark')),
   activeCat: 'all',
   activeAlgo: VALID_ALGOS.includes(params.get('algo')) ? params.get('algo') : 'caesar',
+  drawerOpen: params.get('drawer') === '1',
   playTimer: null,
   caesar: { text: 'HELLO ROME', shift: 3, mode: 'encrypt', step: 0, showBrute: params.get('brute') === '1' },
   vigenere: { text: 'ATTACK AT DAWN', key: 'LEMON', mode: 'encrypt', step: 0 },
@@ -89,14 +92,20 @@ function applyTheme() {
 function renderChrome() {
   const dict = t();
   document.documentElement.lang = state.lang;
-  document.title = dict.pageTitle;
+  document.title = `${dict.pageTitle} (${APP_VERSION})`;
   document.getElementById('hdr-eyebrow').textContent = dict.eyebrow;
   document.getElementById('hdr-title').textContent = dict.appTitle;
+  document.getElementById('hdr-version').textContent = APP_VERSION;
   document.getElementById('hdr-compare-label').textContent = dict.compareBtn;
   document.getElementById('footer-note').textContent = dict.footerNote;
+  document.getElementById('footer-ver').textContent = `Cryptography Visualizer Lab ${APP_VERSION} · MinaryHub`;
   document.getElementById('modal-title').textContent = dict.modalTitle;
   document.getElementById('modal-sub').textContent = dict.modalSub;
+  document.getElementById('modal-ver').textContent = APP_VERSION;
   document.getElementById('btn-close-compare').textContent = dict.closeBtn;
+  document.getElementById('drawer-title').textContent = dict.drawerTitle;
+  document.getElementById('drawer-ver').textContent = APP_VERSION;
+  document.getElementById('btn-close-drawer').textContent = dict.closeBtn;
   document.getElementById('lang-en').classList.toggle('active', state.lang === 'en');
   document.getElementById('lang-ko').classList.toggle('active', state.lang === 'ko');
   applyTheme();
@@ -106,25 +115,93 @@ function renderChrome() {
 function renderCompareTable() {
   const dict = t();
   document.getElementById('modal-table-wrap').innerHTML = `
-    <table class="compare-table">
-      <thead><tr>${dict.modalCols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
-      <tbody>
-        ${dict.compareRows.map(row => `
-          <tr>
-            <td class="font-bold">${row[0]}</td>
-            <td class="font-mono tabular muted text-xs">${row[1]}</td>
-            <td><span class="badge ${row[2]}">${row[3]}</span></td>
-            <td class="text-xs">${row[4]}</td>
-            <td class="text-xs muted">${row[5]}</td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>
+    <div class="compare-table-desktop">
+      <table class="compare-table">
+        <thead><tr>${dict.modalCols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${dict.compareRows.map(row => `
+            <tr>
+              <td class="font-bold">${row[0]}</td>
+              <td class="font-mono tabular muted text-xs">${row[1]}</td>
+              <td><span class="badge ${row[2]}">${row[3]}</span></td>
+              <td class="text-xs">${row[4]}</td>
+              <td class="text-xs muted">${row[5]}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-cards-mobile">
+      ${dict.compareRows.map(row => `
+        <div class="subtle-box stack-xs">
+          <div class="row-between">
+            <span class="font-bold text-sm">${row[0]}</span>
+            <div class="row" style="gap:5px;">
+              <span class="era-tag">${row[1]}</span>
+              <span class="badge ${row[2]}">${row[3]}</span>
+            </div>
+          </div>
+          <div class="text-xs">${row[4]}</div>
+          <div class="text-xs muted">${row[5]}</div>
+        </div>
+      `).join('')}
+    </div>
   `;
+}
+
+function setDrawerOpen(open) {
+  state.drawerOpen = open;
+  const drawer = document.getElementById('mobile-drawer');
+  const openBtn = document.getElementById('mob-open-drawer');
+  if (drawer) drawer.classList.toggle('hidden', !open);
+  if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function renderMobileDrawer() {
+  const dict = t();
+  const body = document.getElementById('drawer-body');
+  const groups = dict.categories.filter(c => c.id !== 'all');
+  body.innerHTML = groups.map(grp => {
+    const items = ALGO_META.filter(a => a.cat === grp.id);
+    return `
+      <div>
+        <div class="drawer-group-title">${grp.label} (${items.length})</div>
+        <div class="drawer-list">
+          ${items.map(a => `
+            <button data-drawer-algo="${a.id}" class="drawer-item ${state.activeAlgo === a.id ? 'active' : ''}">
+              <span class="era-tag">${a.era}</span>
+              <span class="drawer-item-name">${dict.tabNames[a.id]}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  body.querySelectorAll('[data-drawer-algo]').forEach(btn => {
+    btn.onclick = () => {
+      stopAutoPlay();
+      state.activeAlgo = btn.dataset.drawerAlgo;
+      state.activeCat = 'all';
+      setDrawerOpen(false);
+      renderNav();
+      renderWorkspace();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  });
 }
 
 function renderNav() {
   const dict = t();
+  // Mobile sticky bar sync
+  const curIdx = Math.max(0, ALGO_META.findIndex(a => a.id === state.activeAlgo));
+  const curMeta = ALGO_META[curIdx] || ALGO_META[0];
+  document.getElementById('mob-cur-era').textContent = curMeta.era;
+  document.getElementById('mob-cur-name').textContent = dict.tabNames[curMeta.id];
+  document.getElementById('mob-cur-pos').textContent = `${curIdx + 1}/${ALGO_META.length}`;
+  renderMobileDrawer();
+
+  // Desktop category filter + tabs
   const catBar = document.getElementById('cat-bar');
   catBar.innerHTML = dict.categories.map(cat => {
     const count = cat.id === 'all' ? ALGO_META.length : ALGO_META.filter(a => a.cat === cat.id).length;
@@ -463,7 +540,7 @@ function renderVigenere(ws) {
           <button id="vg-dec" class="seg-btn ${vg.mode === 'decrypt' ? 'active' : ''}" style="flex:1;">${cm.decrypt}</button>
         </div>
         <div class="grid-3">
-          <div style="grid-column: span 2;">
+          <div class="col-span-2-md">
             <label for="vg-input" class="field-label">${vg.mode === 'encrypt' ? cm.plaintext : cm.ciphertext}</label>
             <input id="vg-input" type="text" maxlength="24" value="${escapeHtml(vg.text)}" class="input-field font-mono uppercase tracking-wide" />
           </div>
@@ -495,12 +572,13 @@ function renderVigenere(ws) {
       <section class="card stack-sm">
         <div class="row-between">
           <h3 class="section-h3">${d.tableTitle}</h3>
-          <div class="row text-xs muted">
+          <div class="row-wrap text-xs muted">
             <span class="row" style="gap:5px;"><span class="legend-dot" style="background:var(--chart-1)"></span>${d.legendRow}</span>
             <span class="row" style="gap:5px;"><span class="legend-dot" style="background:var(--chart-2)"></span>${d.legendCol}</span>
             <span class="row" style="gap:5px;"><span class="legend-dot" style="background:var(--primary)"></span>${d.legendCross}</span>
           </div>
         </div>
+        <div class="swipe-hint">${t().swipeHint}</div>
         <div class="matrix-scroll"><table class="vig-table"><thead>${matrixHeader}</thead><tbody>${matrixRows}</tbody></table></div>
       </section>
     </div>
@@ -1082,8 +1160,38 @@ const compareModal = document.getElementById('compare-modal');
 document.getElementById('btn-compare').onclick = () => compareModal.classList.remove('hidden');
 document.getElementById('btn-close-compare').onclick = () => compareModal.classList.add('hidden');
 compareModal.onclick = e => { if (e.target === compareModal) compareModal.classList.add('hidden'); };
-window.addEventListener('keydown', e => { if (e.key === 'Escape') compareModal.classList.add('hidden'); });
+
+const mobileDrawer = document.getElementById('mobile-drawer');
+document.getElementById('mob-open-drawer').onclick = () => setDrawerOpen(true);
+document.getElementById('btn-close-drawer').onclick = () => setDrawerOpen(false);
+mobileDrawer.onclick = e => { if (e.target === mobileDrawer) setDrawerOpen(false); };
+
+document.getElementById('mob-prev-algo').onclick = () => {
+  stopAutoPlay();
+  const idx = Math.max(0, ALGO_META.findIndex(a => a.id === state.activeAlgo));
+  state.activeAlgo = ALGO_META[(idx - 1 + ALGO_META.length) % ALGO_META.length].id;
+  state.activeCat = 'all';
+  renderNav();
+  renderWorkspace();
+};
+
+document.getElementById('mob-next-algo').onclick = () => {
+  stopAutoPlay();
+  const idx = Math.max(0, ALGO_META.findIndex(a => a.id === state.activeAlgo));
+  state.activeAlgo = ALGO_META[(idx + 1) % ALGO_META.length].id;
+  state.activeCat = 'all';
+  renderNav();
+  renderWorkspace();
+};
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    compareModal.classList.add('hidden');
+    setDrawerOpen(false);
+  }
+});
 
 renderChrome();
 renderNav();
 renderWorkspace();
+setDrawerOpen(state.drawerOpen);

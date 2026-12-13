@@ -896,7 +896,7 @@ function renderModes(ws) {
         </div>
       </div>
 
-      <div class="grid-4">
+      <div class="grid-2-mobile-4">
         <div class="card stack-xs" style="text-align:center;">
           <div class="font-bold text-sm">${d.origTitle}</div>
           <canvas id="mode-orig" class="pixel-canvas"></canvas>
@@ -1137,7 +1137,7 @@ function renderSHA256(ws) {
               <span class="font-mono muted">K[${Math.max(0, roundData.round - 1)}] = 0x${toHex(roundData.K, 8)}</span>
             </div>
             <input id="sh-round" type="range" min="0" max="64" value="${sh.round}" style="width:100%;" />
-            <div class="grid-4">
+            <div class="grid-2-mobile-4">
               ${roundData.regs.map((val, idx) => `
                 <div class="subtle-box row-between" style="padding:8px 10px;">
                   <span class="font-mono font-bold text-primary">${regNames[idx]}</span>
@@ -1158,6 +1158,7 @@ function renderSHA256(ws) {
             ${rootMatch ? d.merkleValid : d.merkleTampered}
           </div>
 
+          <div class="swipe-hint">${t().swipeHint}</div>
           <!-- Merkle SVG Tree -->
           <div class="matrix-scroll">
             <svg viewBox="0 0 760 250" style="min-width:640px;width:100%;height:auto;display:block;user-select:none;">

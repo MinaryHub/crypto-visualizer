@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cryptography Visualizer Lab — 17 Interactive Algorithms from Ancient Rome to Post-Quantum</title>
-  <meta name="description" content="Interactive visual explorer for 17 landmark cryptographic algorithms: Caesar, Vigenère, Rail Fence, Playfair, Affine & Frequency Analysis, Morse, One-Time Pad, Enigma I, Feistel/DES, AES-128, ECB/CBC/CTR Modes, ChaCha20, SHA-256 & Merkle Tree, Diffie-Hellman, RSA, ECC, and Post-Quantum LWE Lattice." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cryptography Visualizer Lab v2.1.0 — 17 Interactive Algorithms</title>
+  <meta name="description" content="Interactive visual explorer for 17 landmark cryptographic algorithms with EN/KO switching, dark/light themes, and mobile-first touch navigation." />
   <meta name="theme-color" content="#0b1120" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
@@ -19,9 +19,12 @@
     <header class="app-header">
       <div class="brand-wrap">
         <img src="./icon-192.png" alt="Cryptography Visualizer Lab Icon" class="brand-icon" />
-        <div>
-          <div id="hdr-eyebrow" class="brand-eyebrow">CRYPTOGRAPHY LAB · 17 ALGORITHMS · ANCIENT TO POST-QUANTUM</div>
-          <h1 id="hdr-title" class="brand-title">Cryptography Visualizer Lab</h1>
+        <div class="brand-text">
+          <div id="hdr-eyebrow" class="brand-eyebrow">CRYPTOGRAPHY LAB · 17 ALGORITHMS</div>
+          <div class="brand-title-row">
+            <h1 id="hdr-title" class="brand-title">Cryptography Visualizer Lab</h1>
+            <span id="hdr-version" class="version-pill" title="Release Version">v2.1.0</span>
+          </div>
         </div>
       </div>
 
@@ -40,8 +43,20 @@
       </div>
     </header>
 
-    <!-- Category Filter + Chronological Algorithm Navigation -->
-    <nav aria-label="Cryptographic Algorithms" class="nav-stack">
+    <!-- Mobile Sticky Algorithm Bar (< 768px) -->
+    <div id="mobile-nav-bar" class="mobile-nav-bar" aria-label="Mobile Algorithm Switcher">
+      <button id="mob-prev-algo" class="btn btn-secondary mob-step-btn" aria-label="Previous algorithm">‹</button>
+      <button id="mob-open-drawer" class="mob-picker-btn" aria-haspopup="dialog" aria-expanded="false">
+        <span id="mob-cur-era" class="era-tag">BC 1C</span>
+        <span id="mob-cur-name" class="mob-picker-name">Caesar</span>
+        <span id="mob-cur-pos" class="mob-picker-pos">1/17</span>
+        <span class="mob-picker-caret">▾</span>
+      </button>
+      <button id="mob-next-algo" class="btn btn-secondary mob-step-btn" aria-label="Next algorithm">›</button>
+    </div>
+
+    <!-- Desktop Category Filter + Chronological Algorithm Navigation (>= 768px) -->
+    <nav aria-label="Cryptographic Algorithms" class="nav-stack desktop-nav">
       <div id="cat-bar" class="cat-bar"></div>
       <div class="algo-nav-scroll">
         <div id="algo-tabs" class="algo-tabs"></div>
@@ -53,9 +68,24 @@
 
     <!-- Footer -->
     <footer class="app-footer">
-      <span id="footer-note">FIPS 197 AES-128 · FIPS 180-4 SHA-256 · RFC 8439 ChaCha20 · Historical Enigma I · ECC &amp; Post-Quantum LWE</span>
-      <span>MinaryHub · Open Source Cryptography Lab</span>
+      <span id="footer-note">FIPS 197 AES-128 · FIPS 180-4 SHA-256 · RFC 8439 ChaCha20 · Enigma I · ECC &amp; Post-Quantum LWE</span>
+      <span id="footer-ver" class="font-mono">Cryptography Visualizer Lab v2.1.0 · MinaryHub</span>
     </footer>
+  </div>
+
+  <!-- Mobile Bottom-Sheet Algorithm Drawer -->
+  <div id="mobile-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-sheet">
+      <div class="drawer-handle"></div>
+      <div class="drawer-head">
+        <div>
+          <h2 id="drawer-title" class="section-h3" style="font-size:15px;">Select Algorithm (17)</h2>
+          <span id="drawer-ver" class="text-xs font-mono muted">v2.1.0</span>
+        </div>
+        <button id="btn-close-drawer" class="btn btn-secondary">Close</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
   </div>
 
   <!-- Comparison Modal -->
@@ -63,7 +93,10 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h2 id="modal-title" class="section-h3" style="font-size:16px;">17 Cryptographic Algorithms Comparison</h2>
+          <div class="row" style="gap:8px;">
+            <h2 id="modal-title" class="section-h3" style="font-size:16px;">17 Cryptographic Algorithms Comparison</h2>
+            <span id="modal-ver" class="version-pill">v2.1.0</span>
+          </div>
           <p id="modal-sub" class="text-xs muted" style="margin:2px 0 0;">From ancient substitution ciphers to post-quantum lattice cryptography</p>
         </div>
         <button id="btn-close-compare" class="btn btn-secondary">Close</button>

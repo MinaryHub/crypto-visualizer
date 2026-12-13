@@ -2,7 +2,7 @@
   <img src="./icon-192.png" alt="Cryptography Visualizer Lab Icon" width="96" height="96" />
 </p>
 
-<h1 align="center">Cryptography Visualizer Lab</h1>
+<h1 align="center">Cryptography Visualizer Lab <code>v2.1.0</code></h1>
 <p align="center">
   <em>암호 알고리즘 시각화 연구실 — 17 Interactive Algorithms from Ancient Rome to Post-Quantum</em>
 </p>
@@ -13,6 +13,7 @@
 An interactive, zero-dependency static web laboratory visualizing **17 landmark cryptographic algorithms** across history—from Julius Caesar's substitution wheel and Playfair grids to WWII Enigma rotors, One-Time Pad perfect secrecy proofs, Feistel/DES ladders, AES-128 ECB Penguin vs CBC/CTR modes, ChaCha20 ARX lanes, SHA-256 & Merkle Trees, Elliptic Curve geometry, and NIST 2024 Post-Quantum LWE Lattices.
 
 - **English default** with instant **EN / 한국어 (Korean)** switching
+- **Mobile-first touch UI** with sticky Prev/Next bar, bottom-sheet 17-algorithm drawer, 2×2 mobile comparisons, and card-style comparison view
 - **Dark & Light themes** with HiDPI Canvas & SVG visualizations
 - **100% authentic engines** verified against official **FIPS 197 (AES-128)**, **FIPS 180-4 (SHA-256)**, **RFC 8439 (ChaCha20)**, and historical **Enigma I / Playfair** test vectors
 
@@ -45,7 +46,7 @@ An interactive, zero-dependency static web laboratory visualizing **17 landmark 
 
 ## Screenshots
 
-All 19 HiDPI screenshots are stored in [`screenshots/`](./screenshots/):
+All 22 HiDPI desktop & mobile screenshots are stored in [`screenshots/`](./screenshots/):
 
 ![AES ECB Penguin vs CBC/CTR](./screenshots/11-aes-ecb-cbc-ctr.png)
 ![ECC Elliptic Curve Geometry](./screenshots/17-ecc-curve.png)
@@ -53,6 +54,13 @@ All 19 HiDPI screenshots are stored in [`screenshots/`](./screenshots/):
 ![SHA-256 Avalanche Bitmap](./screenshots/13-sha256-avalanche.png)
 ![Playfair 5x5 Geometry](./screenshots/04-playfair-grid.png)
 ![Korean Light Mode](./screenshots/19-korean-mode.png)
+
+### Mobile UI (`v2.1.0`)
+<p align="center">
+  <img src="./screenshots/20-mobile-caesar.png" alt="Mobile Caesar Cipher" width="240" />
+  <img src="./screenshots/21-mobile-drawer.png" alt="Mobile Bottom-Sheet Drawer" width="240" />
+  <img src="./screenshots/22-mobile-modes-ko.png" alt="Mobile Korean Light 2x2 Modes" width="240" />
+</p>
 
 ## Local Run
 
