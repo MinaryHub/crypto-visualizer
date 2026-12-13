@@ -4,49 +4,63 @@
 
 <h1 align="center">Cryptography Visualizer Lab</h1>
 <p align="center">
-  <em>암호 알고리즘 시각화 연구실 — From Classical Ciphers to Modern Encryption</em>
+  <em>암호 알고리즘 시각화 연구실 — 17 Interactive Algorithms from Ancient Rome to Post-Quantum</em>
 </p>
 <p align="center">
   <a href="https://crypto-visualizer-lovat.vercel.app/"><strong>Live Demo — crypto-visualizer-lovat.vercel.app</strong></a>
 </p>
 
-An interactive, zero-dependency static web application that visualizes **7 landmark cryptographic algorithms** across history—from Julius Caesar's ancient substitution wheel to WWII Enigma rotors, Diffie-Hellman key exchange, RSA public-key math, and authentic FIPS 197 AES-128 with live Avalanche Effect analysis.
+An interactive, zero-dependency static web laboratory visualizing **17 landmark cryptographic algorithms** across history—from Julius Caesar's substitution wheel and Playfair grids to WWII Enigma rotors, One-Time Pad perfect secrecy proofs, Feistel/DES ladders, AES-128 ECB Penguin vs CBC/CTR modes, ChaCha20 ARX lanes, SHA-256 & Merkle Trees, Elliptic Curve geometry, and NIST 2024 Post-Quantum LWE Lattices.
 
-- **English default** with instant **EN / 한국어 (Korean)** language switching
-- **Dark & Light themes** with crisp SVG/DOM visualizers
-- **100% authentic algorithms** verified against historical Enigma I and official FIPS 197 AES-128 test vectors
+- **English default** with instant **EN / 한국어 (Korean)** switching
+- **Dark & Light themes** with HiDPI Canvas & SVG visualizations
+- **100% authentic engines** verified against official **FIPS 197 (AES-128)**, **FIPS 180-4 (SHA-256)**, **RFC 8439 (ChaCha20)**, and historical **Enigma I / Playfair** test vectors
 
-## 7 Interactive Algorithms
+## 17 Interactive Algorithms
 
-1. **Caesar Cipher (`BC 1C`)** — Interactive dual rotating cipher wheel, step-by-step letter trace, clickable wheel characters, and a 25-shift Brute-Force cracker.
-2. **Vigenère Cipher (`16C`)** — Repeating keyword alignment strip synchronized with a live **26×26 Tabula Recta** crosshair matrix.
-3. **Rail Fence Cipher (`19C`)** — Two-phase animated zigzag transposition wave (Write → Row Read) supporting 2–6 rails.
-4. **Enigma I Machine (`1930–40s`)** — Authentic Rotors I, II, III wiring, double-stepping, plugboard pairs, and Reflector UKW-B with an animated round-trip electrical signal circuit.
-5. **Diffie-Hellman Key Exchange (`1976`)** — Synchronized **paint mixing metaphor** + live modular exponentiation ($g^a \bmod p$) across Alice, Eve (eavesdropper), and Bob.
-6. **RSA Public-Key Cryptosystem (`1977`)** — Interactive prime selector ($p, q, e$), 4-step key generation pipeline ($n, \phi(n), d$), and per-character modular encryption/decryption trace.
-7. **AES-128 (`2001`)** — Authentic FIPS 197 S-Box, `ShiftRows`, `MixColumns` in $GF(2^8)$, `AddRoundKey` with real key expansion, cell-level bit inspector, and a **1-Bit Flip Avalanche Effect** comparison across 10 full rounds.
+### Classical Ciphers (6)
+1. **Caesar Cipher (`BC 1C`)** — Dual rotating cipher wheel with angular shift sweep arc, clickable letters, and 25-shift Brute-Force cracker.
+2. **Vigenère Cipher (`16C`)** — Repeating keyword strip synchronized with a 26×26 **Tabula Recta** crosshair matrix.
+3. **Rail Fence Cipher (`19C`)** — Two-phase animated zigzag transposition wave (2–6 rails).
+4. **Playfair Cipher (`1854`)** — Interactive 5×5 matrix with animated SVG rectangle / row / column digraph geometry.
+5. **Affine Cipher & Frequency Analysis** — 26-letter bipartite collision graph (`gcd(a, 26) = 1`) + English Chi-Squared frequency cracker bar chart.
+6. **Morse Code Oscilloscope (`1844`)** — Real-time ITU timing waveform (1u dot / 3u dash / 7u gap), Web Audio telegraph synthesizer, and Enigma bridge.
+
+### One-Time & Mechanical (2)
+7. **One-Time Pad / Vernam (`1917`)** — Interactive **Perfect Secrecy Proof**: watch the exact same ciphertext decrypt cleanly into two completely different plaintexts with two valid keys.
+8. **Enigma I Machine (`1930–40s`)** — Authentic Rotors I–III, double-stepping, plugboard pairs, and Reflector UKW-B with an animated round-trip electrical circuit.
+
+### Modern Symmetric (4)
+9. **Feistel Network / DES (`1977`)** — Animated multi-round Feistel ladder proving exact decryption even when round function `F` is non-invertible.
+10. **AES-128 (`2001`)** — FIPS 197 4×4 state matrix (`SubBytes`, `ShiftRows`, `MixColumns`, `AddRoundKey`), byte-level inspector, and 10-round 1-bit Avalanche Effect lab.
+11. **AES Block Modes — ECB vs CBC vs CTR** — Live 64×64 pixel AES-128 canvas ("ECB Penguin", Crypto Shield, Emblem Grid) showing ECB pattern leakage vs CBC/CTR noise.
+12. **ChaCha20 (`2008`)** — RFC 8439 4×4 32-bit state matrix alternating color-coded Column & Diagonal ARX quarter rounds.
+
+### Hash, Public-Key & Post-Quantum (5)
+13. **SHA-256 & Merkle Tree (`2001`)** — FIPS 180-4 64-round working register inspector, 16×16 (256-bit) Avalanche Bitmap, and interactive tamper-detecting **Merkle Tree**.
+14. **Diffie-Hellman Key Exchange (`1976`)** — Animated Alice–Eve–Bob public wire packet exchange + commutative paint mixing & modular exponentiation.
+15. **RSA Public-Key (`1977`)** — Interactive prime selector (`p, q, e`), 4-step key generation pipeline, and per-character modular lock/unlock trace.
+16. **Elliptic Curve Cryptography (`1985`)** — HiDPI Canvas chord-and-tangent reflection geometry ($y^2 = x^3 + ax + b$) + discrete finite field $\mathbb{F}_{29}$ scatter mode.
+17. **Post-Quantum LWE Lattice (`2024 PQC`)** — 2D Lattice Canvas contrasting Orthogonal **Good Private Basis** vs Skewed **Bad Public Basis** under Babai nearest-plane decoding.
 
 ## Screenshots
 
-All screenshots are stored in [`screenshots/`](./screenshots/):
+All 19 HiDPI screenshots are stored in [`screenshots/`](./screenshots/):
 
-- `01-caesar-wheel.png` · `02-vigenere-square.png` · `03-rail-fence.png` · `04-enigma-circuit.png`
-- `05-diffie-hellman.png` · `06-rsa-public-key.png` · `07-aes-avalanche.png` · `08-korean-mode.png`
-
-![Caesar Cipher Wheel](./screenshots/01-caesar-wheel.png)
-![Enigma I Signal Path](./screenshots/04-enigma-circuit.png)
-![AES-128 Avalanche Effect](./screenshots/07-aes-avalanche.png)
-![Korean Light Mode](./screenshots/08-korean-mode.png)
+![AES ECB Penguin vs CBC/CTR](./screenshots/11-aes-ecb-cbc-ctr.png)
+![ECC Elliptic Curve Geometry](./screenshots/17-ecc-curve.png)
+![Post-Quantum LWE Lattice](./screenshots/18-lwe-lattice-pqc.png)
+![SHA-256 Avalanche Bitmap](./screenshots/13-sha256-avalanche.png)
+![Playfair 5x5 Geometry](./screenshots/04-playfair-grid.png)
+![Korean Light Mode](./screenshots/19-korean-mode.png)
 
 ## Local Run
-
-No build tools or external CDNs required—serve the static files directly:
 
 ```bash
 python3 -m http.server 3000
 ```
 
-Then open `http://localhost:3000`.
+Open `http://localhost:3000`.
 
 ## Deployment (Vercel)
 
@@ -54,5 +68,3 @@ Then open `http://localhost:3000`.
 npm i -g vercel
 vercel --prod
 ```
-
-Or import this repository directly on [Vercel](https://vercel.com/new) with Framework Preset `Other` and default output directory `.`.
