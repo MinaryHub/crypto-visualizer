@@ -2,7 +2,7 @@
   <img src="./icon-192.png" alt="Cryptography Visualizer Lab Icon" width="96" height="96" />
 </p>
 
-<h1 align="center">Cryptography Visualizer Lab <code>v2.1.0</code></h1>
+<h1 align="center">Cryptography Visualizer Lab <code>v2.1.1</code></h1>
 <p align="center">
   <em>암호 알고리즘 시각화 연구실 — 17 Interactive Algorithms from Ancient Rome to Post-Quantum</em>
 </p>
@@ -55,7 +55,7 @@ All 22 HiDPI desktop & mobile screenshots are stored in [`screenshots/`](./scree
 ![Playfair 5x5 Geometry](./screenshots/04-playfair-grid.png)
 ![Korean Light Mode](./screenshots/19-korean-mode.png)
 
-### Mobile UI (`v2.1.0`)
+### Mobile UI (`v2.1.1`)
 <p align="center">
   <img src="./screenshots/20-mobile-caesar.png" alt="Mobile Caesar Cipher" width="240" />
   <img src="./screenshots/21-mobile-drawer.png" alt="Mobile Bottom-Sheet Drawer" width="240" />

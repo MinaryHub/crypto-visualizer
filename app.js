@@ -4,7 +4,7 @@
 // UNIFIED 17-ALGORITHM CONTROLLER + ENHANCED ORIGINAL 7 VISUALIZERS
 // ============================================================================
 
-const APP_VERSION = 'v2.1.0';
+const APP_VERSION = 'v2.1.1';
 
 const DH_PRESETS = [
   { p: 23, g: 5, textbook: true },
@@ -392,19 +392,18 @@ function renderCaesar(ws) {
             <span class="font-bold">${d.traceTitle}</span>
             <span class="font-mono muted">${cm.result}: <strong style="color:var(--fg)">${escapeHtml(output)}</strong></span>
           </div>
-          <div class="stack-sm">
-            <div class="row">
-              <span class="text-xs muted" style="width:42px;flex-shrink:0;">${cm.input}</span>
-              <div class="tile-strip">
-                ${steps.map((st, idx) => `<button data-cs-step="${idx}" class="char-tile ${idx === cs.step ? 'active' : idx < cs.step ? 'processed' : ''}">${st.inChar === ' ' ? '␣' : escapeHtml(st.inChar)}</button>`).join('')}
-              </div>
-            </div>
-            <div class="row">
-              <span class="text-xs muted" style="width:42px;flex-shrink:0;">${cm.output}</span>
-              <div class="tile-strip">
-                ${steps.map((st, idx) => `<button data-cs-step="${idx}" class="char-tile ${idx === cs.step ? 'active' : idx < cs.step ? 'processed' : ''}">${st.outChar === ' ' ? '␣' : escapeHtml(st.outChar)}</button>`).join('')}
-              </div>
-            </div>
+          <div class="row-wrap text-xs muted" style="gap:10px;">
+            <span class="row" style="gap:4px;"><span class="legend-dot" style="background:var(--fg)"></span>${cm.input}</span>
+            <span class="row" style="gap:4px;"><span class="legend-dot" style="background:var(--chart-2)"></span>${cm.output}</span>
+          </div>
+          <div class="trace-grid" role="list" aria-label="${d.traceTitle}">
+            ${steps.map((st, idx) => `
+              <button data-cs-step="${idx}" role="listitem" class="trace-pair ${idx === cs.step ? 'active' : idx < cs.step ? 'processed' : ''}" title="${cm.input}: ${escapeHtml(st.inChar)} → ${cm.output}: ${escapeHtml(st.outChar)}">
+                <span class="trace-in">${st.inChar === ' ' ? '␣' : escapeHtml(st.inChar)}</span>
+                <span class="trace-sep" aria-hidden="true">↓</span>
+                <span class="trace-out">${st.outChar === ' ' ? '␣' : escapeHtml(st.outChar)}</span>
+              </button>
+            `).join('')}
           </div>
           <div class="subtle-box text-xs">${explanation}</div>
         </div>
@@ -561,10 +560,19 @@ function renderVigenere(ws) {
           </div>
           <span class="text-xs font-mono tabular muted">${steps.length ? vg.step + 1 : 0} / ${steps.length}</span>
         </div>
-        <div class="stack-sm">
-          <div class="row"><span class="text-xs muted" style="width:44px;flex-shrink:0;">${cm.input}</span><div class="tile-strip">${steps.map((s, i) => `<button data-vg-step="${i}" class="char-tile ${i === vg.step ? 'active' : i < vg.step ? 'processed' : ''}">${s.inChar === ' ' ? '␣' : escapeHtml(s.inChar)}</button>`).join('')}</div></div>
-          <div class="row"><span class="text-xs muted" style="width:44px;flex-shrink:0;">${d.keyStrip}</span><div class="tile-strip">${steps.map((s, i) => `<button data-vg-step="${i}" class="char-tile text-c1 ${i === vg.step ? 'active' : ''}">${s.keyChar}</button>`).join('')}</div></div>
-          <div class="row"><span class="text-xs muted" style="width:44px;flex-shrink:0;">${cm.output}</span><div class="tile-strip">${steps.map((s, i) => `<button data-vg-step="${i}" class="char-tile ${i === vg.step ? 'active' : i < vg.step ? 'processed' : ''}">${s.outChar === ' ' ? '␣' : escapeHtml(s.outChar)}</button>`).join('')}</div></div>
+        <div class="row-wrap text-xs muted" style="gap:10px;">
+          <span class="row" style="gap:4px;"><span class="legend-dot" style="background:var(--fg)"></span>${cm.input}</span>
+          <span class="row" style="gap:4px;"><span class="legend-dot" style="background:var(--chart-1)"></span>${d.keyStrip}</span>
+          <span class="row" style="gap:4px;"><span class="legend-dot" style="background:var(--chart-2)"></span>${cm.output}</span>
+        </div>
+        <div class="trace-grid" role="list">
+          ${steps.map((s, i) => `
+            <button data-vg-step="${i}" role="listitem" class="trace-pair ${i === vg.step ? 'active' : i < vg.step ? 'processed' : ''}" title="${cm.input}: ${escapeHtml(s.inChar)}, ${d.keyStrip}: ${s.keyChar} → ${cm.output}: ${escapeHtml(s.outChar)}">
+              <span class="trace-in">${s.inChar === ' ' ? '␣' : escapeHtml(s.inChar)}</span>
+              <span class="trace-key">${s.keyChar}</span>
+              <span class="trace-out">${s.outChar === ' ' ? '␣' : escapeHtml(s.outChar)}</span>
+            </button>
+          `).join('')}
         </div>
         <div class="subtle-box text-xs">${expText}</div>
         <div class="text-xs muted"><strong style="color:var(--fg)">${d.insightTitle}</strong> ${d.insightBody}</div>

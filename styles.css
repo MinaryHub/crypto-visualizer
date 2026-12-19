@@ -623,7 +623,7 @@ input[type="range"] {
 .badge-danger { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
 
 /* Character tiles */
-.tile-strip { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+.tile-strip { display: flex; flex-wrap: wrap; gap: 5px; }
 .char-tile {
   min-width: 36px;
   height: 36px;
@@ -644,6 +644,69 @@ input[type="range"] {
 .char-tile:hover { border-color: var(--primary); }
 .char-tile.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); transform: translateY(-2px); }
 .char-tile.processed { background: color-mix(in srgb, var(--chart-2) 13%, var(--bg)); border-color: color-mix(in srgb, var(--chart-2) 40%, transparent); }
+
+/* Paired Letter Trace Grid (wraps cleanly across desktop & mobile with zero clipping) */
+.trace-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.trace-pair {
+  min-width: 36px;
+  padding: 5px 5px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+.trace-pair:hover { border-color: var(--primary); }
+.trace-pair.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+.trace-pair.processed {
+  background: color-mix(in srgb, var(--chart-2) 12%, var(--bg));
+  border-color: color-mix(in srgb, var(--chart-2) 38%, transparent);
+}
+.trace-in {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.trace-sep {
+  font-size: 10px;
+  line-height: 1;
+  color: var(--fg-muted);
+  opacity: 0.75;
+}
+.trace-key {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--chart-1);
+}
+.trace-out {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--chart-2);
+}
+.trace-pair.active .trace-sep,
+.trace-pair.active .trace-key,
+.trace-pair.active .trace-out {
+  color: var(--primary-fg);
+  opacity: 0.95;
+}
 
 /* Interactive Canvas Frame */
 .canvas-frame {
